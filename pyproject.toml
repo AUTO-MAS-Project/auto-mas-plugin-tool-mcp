@@ -3,23 +3,27 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "auto-mas-my-plugin"
-version = "0.1.0"
-description = "AUTO-MAS 合规插件标准模板（含 v2 原生 UI、WebSocket 转接与 CI/CD）"
+name = "auto-mas-mcp"
+version = "0.1.0.dev1"
+authors = [{ name = "AUTO-MAS Team" }]
+description = "Local MCP service for AUTO-MAS"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
-keywords = ["auto-mas-plugin", "auto-mas-id:my_plugin"]
+keywords = ["auto-mas-plugin", "auto-mas-id:mcp"]
 dependencies = [
-    "auto-mas-core>=5.10.0b2.dev1,<6",
-    "pydantic>=2,<3",
+    "auto-mas-core==5.10.0b2.dev6",
+    "fastapi>=0.115,<1",
+    "httpx>=0.27.1,<1",
+    "mcp==1.30.0",
+    "pydantic>=2.11,<3",
 ]
 
 [project.urls]
-Homepage = "https://github.com/AUTO-MAS-Project/AUTO-MAS-Plugin-Template"
-Repository = "https://github.com/AUTO-MAS-Project/AUTO-MAS-Plugin-Template"
-Changelog = "https://github.com/AUTO-MAS-Project/AUTO-MAS-Plugin-Template/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-tool-mcp"
+Repository = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-tool-mcp"
+Changelog = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-tool-mcp/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -29,10 +33,10 @@ dev = [
 ]
 
 [tool.hatch.build]
-artifacts = ["src/my_plugin/ui/main.js", "src/my_plugin/ui/main.css"]
+artifacts = ["src/auto_mas_mcp/ui/main.js", "src/auto_mas_mcp/ui/main.css"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/my_plugin"]
+packages = ["src/auto_mas_mcp"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

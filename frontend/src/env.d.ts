@@ -12,6 +12,7 @@ declare module '@auto-mas/host' {
   export type PluginPanelFields = Record<string, PluginPanelValue>
   export type PluginPanelConfig = Record<string, PluginPanelFields>
   export type PluginPanelSeverity = 'info' | 'success' | 'warning' | 'error'
+  export const host: { usePanel: (context: PluginPanelContext) => PluginPanelContext }
 
   export interface PluginPanelChange {
     group: string
@@ -182,6 +183,7 @@ declare module 'vuedraggable' {
 
 declare module 'ant-design-vue' {
   type AnyComponent = any
+  export const Alert: AnyComponent
   export const Button: AnyComponent
   export const FormItem: AnyComponent
   export const Input: AnyComponent

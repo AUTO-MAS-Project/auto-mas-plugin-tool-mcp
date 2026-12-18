@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "pages": {
-    "settings": {
+    "tool": {
       "web": {
         "entry": "main.js",
         "panelApi": 2,
@@ -11,8 +11,8 @@
   },
   "bindings": [
     {
-      "surface": "settings",
-      "page": "settings"
+      "surface": "tools",
+      "page": "tool"
     }
   ]
 }

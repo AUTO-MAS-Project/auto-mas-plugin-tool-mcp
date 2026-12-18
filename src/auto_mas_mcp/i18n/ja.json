@@ -1,0 +1,21 @@
+{
+  "plugins.mcp.config.service.label": "サービス設定",
+  "plugins.mcp.config.service.enabled.label": "MCP サービスを有効化",
+  "plugins.mcp.config.service.allow_writes.label": "設定の変更とタスクの開始・停止を許可",
+  "plugins.mcp.panel.tag.off": "オフ",
+  "plugins.mcp.panel.tag.read": "読み取り専用",
+  "plugins.mcp.panel.tag.write": "書き込み可",
+  "plugins.mcp.panel.note": "ローカルクライアント専用です。書き込みを許可すると、スクリプト・アカウント・プラン・キューの変更やタスクの開始・停止ができます。",
+  "plugins.mcp.panel.address": "接続先",
+  "plugins.mcp.panel.copy": "アドレスをコピー",
+  "plugins.mcp.panel.check": "サービスを確認",
+  "plugins.mcp.panel.copied": "接続先をコピーしました",
+  "plugins.mcp.panel.manualCopy": "上の接続先を選択して手動でコピーしてください。",
+  "plugins.mcp.panel.off": "サービスは無効です。「サービス設定」の右側のスイッチをオンにしてください。",
+  "plugins.mcp.panel.read": "サービス利用可能 · 読み取り専用ツール {count} 件",
+  "plugins.mcp.panel.write": "サービス利用可能 · ツール {count} 件、書き込み可",
+  "plugins.mcp.panel.failed": "サービスの確認に失敗しました。依存関係とログを確認してください。",
+  "plugins.mcp.panel.local": "メインデスクトップの AUTO-MAS で設定と確認を行ってください。",
+  "plugins.mcp.panel.checking": "サービスを確認中…",
+  "plugins.mcp.panel.connect": "ローカルの MCP クライアントで Streamable HTTP を選び、上の接続先を入力してください。"
+}

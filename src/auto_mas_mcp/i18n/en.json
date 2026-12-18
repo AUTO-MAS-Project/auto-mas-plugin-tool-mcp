@@ -1,0 +1,21 @@
+{
+  "plugins.mcp.config.service.label": "Service settings",
+  "plugins.mcp.config.service.enabled.label": "Enable MCP service",
+  "plugins.mcp.config.service.allow_writes.label": "Allow configuration changes and starting or stopping tasks",
+  "plugins.mcp.panel.tag.off": "Off",
+  "plugins.mcp.panel.tag.read": "Read only",
+  "plugins.mcp.panel.tag.write": "Read/write",
+  "plugins.mcp.panel.note": "Local clients only. Write access lets clients change scripts, accounts, plans and queues, and start or stop tasks.",
+  "plugins.mcp.panel.address": "Endpoint",
+  "plugins.mcp.panel.copy": "Copy address",
+  "plugins.mcp.panel.check": "Check service",
+  "plugins.mcp.panel.copied": "Address copied",
+  "plugins.mcp.panel.manualCopy": "Select the address above and copy it manually.",
+  "plugins.mcp.panel.off": "Service off. Turn on the switch next to Service settings to connect.",
+  "plugins.mcp.panel.read": "Service available · {count} read-only tools",
+  "plugins.mcp.panel.write": "Service available · {count} tools, write access enabled",
+  "plugins.mcp.panel.failed": "Service check failed. Check plugin dependencies and logs.",
+  "plugins.mcp.panel.local": "Configure and check the service in the main AUTO-MAS desktop client.",
+  "plugins.mcp.panel.checking": "Checking service…",
+  "plugins.mcp.panel.connect": "Select Streamable HTTP in a local MCP client and enter the address above."
+}

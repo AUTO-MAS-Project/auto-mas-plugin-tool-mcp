@@ -1,5 +1,5 @@
 /**
- * 将 TypeScript/Vue 原生 v2 面板入口打包到 `src/my_plugin/ui/main.js` 与 `main.css`。
+ * 将 TypeScript/Vue 原生 v2 面板入口打包到 `src/auto_mas_mcp/ui/main.js` 与 `main.css`。
  *
  * 关键合规约束（UI-S02）：
  * - 输出为 IIFE，把组件导出到 `globalThis.__AUTO_MAS_PLUGIN_MODULE__`；
@@ -12,7 +12,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const outDir = path.resolve(__dirname, '../src/my_plugin/ui')
+const outDir = path.resolve(__dirname, '../src/auto_mas_mcp/ui')
 mkdirSync(outDir, { recursive: true })
 
 const HOST_MODULES = {

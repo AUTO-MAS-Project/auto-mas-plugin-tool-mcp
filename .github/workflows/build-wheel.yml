@@ -216,6 +216,10 @@ jobs:
           uv sync --locked --group dev --project host
           $wheels = @(Get-ChildItem -LiteralPath dist -Filter '*.whl' -File)
           if ($wheels.Count -ne 1) { throw '应恰好下载一个已构建的 wheel' }
+          uv pip list --python host/.venv/Scripts/python.exe --format freeze > host-constraints.txt
+          $mcp = (Select-String -Path pyproject.toml -Pattern '"(mcp==[^"]+)"').Matches.Groups[1].Value
+          uv pip install --python host/.venv/Scripts/python.exe -c host-constraints.txt $mcp
+          if ($LASTEXITCODE) { throw 'MCP 依赖与宿主不兼容' }
           uv pip install --no-deps --python host/.venv/Scripts/python.exe $wheels[0].FullName
           $hostRoot = (Resolve-Path host).Path
           $sdkRoot = Join-Path $hostRoot 'plugins/auto_mas_core/src'

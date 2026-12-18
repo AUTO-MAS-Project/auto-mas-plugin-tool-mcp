@@ -1,0 +1,21 @@
+{
+  "plugins.mcp.config.service.label": "服务配置",
+  "plugins.mcp.config.service.enabled.label": "启用 MCP 服务",
+  "plugins.mcp.config.service.allow_writes.label": "允许写入配置和启停任务",
+  "plugins.mcp.panel.tag.off": "未开启",
+  "plugins.mcp.panel.tag.read": "只读",
+  "plugins.mcp.panel.tag.write": "可写",
+  "plugins.mcp.panel.note": "仅限本机客户端。开启写入后，客户端可以修改托管、账号、计划和队列，并启动或停止任务。",
+  "plugins.mcp.panel.address": "连接地址",
+  "plugins.mcp.panel.copy": "复制地址",
+  "plugins.mcp.panel.check": "检查服务",
+  "plugins.mcp.panel.copied": "已复制连接地址",
+  "plugins.mcp.panel.manualCopy": "请选中上方地址手动复制。",
+  "plugins.mcp.panel.off": "服务未开启。打开「服务配置」右侧的开关即可连接。",
+  "plugins.mcp.panel.read": "服务可用 · {count} 个只读工具",
+  "plugins.mcp.panel.write": "服务可用 · 共 {count} 个工具，已允许写入",
+  "plugins.mcp.panel.failed": "服务检查失败，请检查插件依赖和运行日志。",
+  "plugins.mcp.panel.local": "请在主桌面的 AUTO-MAS 客户端中配置和检查服务。",
+  "plugins.mcp.panel.checking": "正在检查服务…",
+  "plugins.mcp.panel.connect": "在本机 MCP 客户端中选择 Streamable HTTP，填入上方地址。"
+}

@@ -1,137 +1,69 @@
-import type { PluginPanelChange, PluginPanelContext } from '@auto-mas/host'
-import { SectionCard, SwitchTile } from '@auto-mas/ui'
-import { Button, FormItem, Input } from 'ant-design-vue'
-import { computed, defineComponent, h, ref, watch, type PropType } from 'vue'
+import { defineComponent, h, onMounted, onUnmounted, ref, type PropType } from 'vue'
+import { Alert, Button } from 'ant-design-vue'
+import { host, type PluginPanelContext } from '@auto-mas/host'
+import { DeclarativeGroup } from '@auto-mas/blocks'
+
+interface Status {
+  state: 'off' | 'read' | 'write' | 'failed' | 'local' | 'checking'
+  url?: string
+  count?: number
+}
 
 export default defineComponent({
-  name: 'MyPluginSettingsPanel',
-  props: {
-    panel: { type: Object as PropType<PluginPanelContext>, required: true },
-  },
+  name: 'McpService',
+  props: { panel: { type: Object as PropType<PluginPanelContext>, required: true } },
   setup(props) {
-    const saving = ref(false)
-    const feedback = ref('')
-    const disabled = computed(
-      () => props.panel.locked.value || props.panel.busy.value || saving.value
-    )
-    const general = computed(() => props.panel.values.value?.general ?? {})
-    const enabled = ref(false)
-    const projectLabel = ref('')
-    const savedEnabled = ref(false)
-    const savedProjectLabel = ref('')
-    const dirty = computed(
-      () => enabled.value !== savedEnabled.value || projectLabel.value !== savedProjectLabel.value
-    )
-    watch(
-      [() => props.panel.configRevision.value, () => general.value.enabled, () => general.value.project_label],
-      ([revision], previous) => {
-        // 保存请求前宿主会先回显内存草稿；同一 revision 的回显不是持久化成功。
-        if (previous?.[0] === revision && (saving.value || dirty.value)) return
-        enabled.value = savedEnabled.value = Boolean(general.value.enabled)
-        projectLabel.value = savedProjectLabel.value = String(general.value.project_label ?? '')
-        feedback.value = ''
-      },
-      { immediate: true }
-    )
-
-    const submit = async () => {
-      if (disabled.value || !dirty.value) return
-      saving.value = true
-      feedback.value = ''
-      const revision = props.panel.configRevision.value
-      const changes: PluginPanelChange[] = []
-      if (enabled.value !== savedEnabled.value) {
-        changes.push({ group: 'general', field: 'enabled', value: enabled.value })
-      }
-      if (projectLabel.value !== savedProjectLabel.value) {
-        changes.push({ group: 'general', field: 'project_label', value: projectLabel.value })
-      }
-      // 保存失败时，宿主仍可能留着这次请求写入的内存草稿。
-      const previous = changes.map(change => {
-        const value = general.value[change.field]
-        const fallback = change.field === 'enabled' ? savedEnabled.value : savedProjectLabel.value
-        return { ...change, value: value === undefined ? fallback : value }
-      })
-      const failed = () => ({ ok: false as const, code: undefined, message: undefined })
+    const panel = host.usePanel(props.panel)
+    const t = (key: string, params?: Record<string, unknown>) => panel.t('panel.' + key, params)
+    const status = ref<Status>({ state: 'checking' })
+    let sequence = 0
+    async function check() {
+      const id = ++sequence
+      status.value = { state: 'checking', url: status.value.url }
       try {
-        const res = await props.panel.saveConfig(changes, 'commit').catch(failed)
-        if (res.ok) {
-          if (props.panel.configRevision.value === revision) {
-            savedEnabled.value = enabled.value
-            savedProjectLabel.value = projectLabel.value
-          }
-          feedback.value = props.panel.t('plugins.my_plugin.ui.saved')
-        } else if (props.panel.configRevision.value === revision) {
-          const rollback = !res.code || res.code === 'save_failed'
-            ? previous.filter((change, index) =>
-                !Object.is(change.value, changes[index].value) &&
-                Object.is(general.value[change.field], changes[index].value)
-              )
-            : []
-          const restored = !rollback.length ||
-            (await props.panel.saveConfig(rollback, 'draft').catch(failed)).ok
-          if (props.panel.configRevision.value === revision) {
-            feedback.value = restored
-              ? res.message || props.panel.t('plugins.my_plugin.ui.saveFailed')
-              : props.panel.t('plugins.my_plugin.ui.discardOnLeave')
-          }
-        }
-      } finally {
-        saving.value = false
+        const response = await panel.requestLocal?.<Status>('GET', '/status')
+        if (id !== sequence) return
+        if (response?.ok) status.value = response.data
+        else status.value = { state: !response || response.status === 403 ? 'local' : 'failed' }
+      } catch {
+        if (id === sequence) status.value = { state: 'failed' }
       }
     }
+    async function copy() {
+      if (!status.value.url) return
+      try {
+        await navigator.clipboard.writeText(status.value.url)
+        panel.notify('success', t('copied'))
+      } catch {
+        panel.notify('warning', t('manualCopy'))
+      }
+    }
+    onMounted(check)
+    const unsubscribe = panel.onConfigReloaded(check)
+    onUnmounted(() => {
+      sequence++
+      unsubscribe()
+    })
 
     return () => {
-      const statusText = props.panel.locked.value
-        ? props.panel.t('plugins.my_plugin.ui.readonly')
-        : feedback.value
-      return h('div', { class: 'my-plugin-panel' }, [
-        h(
-          SectionCard,
-          {
-            variant: 'plain',
-            title: props.panel.t('plugins.my_plugin.title'),
-          },
-          {
-            actions: () =>
-              h(
-                Button,
-                {
-                  type: 'primary',
-                  loading: saving.value,
-                  disabled: disabled.value || !dirty.value,
-                  onClick: submit,
-                },
-                { default: () => props.panel.t('plugins.my_plugin.ui.save') }
-              ),
-            default: () => [
-              h(SwitchTile, {
-                title: props.panel.t('plugins.my_plugin.fields.enabled'),
-                checked: enabled.value,
-                disabled: disabled.value,
-                onChange: (checked: boolean) => { if (!disabled.value) enabled.value = checked },
-              }),
-              h(
-                FormItem,
-                {
-                  label: props.panel.t('plugins.my_plugin.fields.projectLabel'),
-                  class: 'my-plugin-field',
-                },
-                {
-                  default: () =>
-                    h(Input, {
-                      value: projectLabel.value,
-                      disabled: disabled.value,
-                      'onUpdate:value': (val: string) => { if (!disabled.value) projectLabel.value = val },
-                    }),
-                }
-              ),
-              statusText
-                ? h('p', { class: 'my-plugin-status', role: 'status' }, statusText)
-                : null,
-            ],
-          }
-        ),
+      const { state, url, count } = status.value
+      const ready = state === 'read' || state === 'write'
+      const type = ready ? 'success' : state === 'failed' ? 'error' : state === 'local' ? 'warning' : 'info'
+      return h('div', { class: 'mcp-tool' }, [
+        h(DeclarativeGroup, { panel, groups: ['service'] }),
+        h('div', { class: 'mcp-note' }, t('note')),
+        h('div', { class: 'mcp-toolbar' }, [
+          h('span', { class: 'mcp-label' }, t('address')),
+          h('code', { class: 'mcp-url' }, url || '—'),
+          h('div', { class: 'mcp-actions' }, [
+            h(Button, { disabled: !url, onClick: copy }, () => t('copy')),
+            h(Button, { loading: state === 'checking', onClick: check }, () => t('check')),
+          ]),
+        ]),
+        h(Alert, { type, showIcon: true, role: 'status' }, {
+          message: () => t(state, { count }),
+          ...(ready ? { description: () => t('connect') } : {}),
+        }),
       ])
     }
   },
