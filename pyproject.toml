@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auto-mas-my-plugin"
+version = "0.1.0"
+description = "AUTO-MAS 合规插件标准模板（含 v2 原生 UI、WebSocket 转接与 CI/CD）"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+keywords = ["auto-mas-plugin", "auto-mas-id:my_plugin"]
+dependencies = [
+    "auto-mas-core>=5.10.0b2.dev1,<6",
+    "pydantic>=2,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/AUTO-MAS-Project/AUTO-MAS-Plugin-Template"
+Repository = "https://github.com/AUTO-MAS-Project/AUTO-MAS-Plugin-Template"
+Changelog = "https://github.com/AUTO-MAS-Project/AUTO-MAS-Plugin-Template/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.11",
+]
+
+[tool.hatch.build]
+artifacts = ["src/my_plugin/ui/main.js", "src/my_plugin/ui/main.css"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/my_plugin"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,10 @@
+{
+  "plugins.my_plugin.title": "Example Plugin Template",
+  "plugins.my_plugin.fields.enabled": "Enable example feature",
+  "plugins.my_plugin.fields.projectLabel": "Notification project name",
+  "plugins.my_plugin.ui.save": "Save settings",
+  "plugins.my_plugin.ui.saved": "Saved",
+  "plugins.my_plugin.ui.readonly": "Read-only",
+  "plugins.my_plugin.ui.saveFailed": "Could not save settings",
+  "plugins.my_plugin.ui.discardOnLeave": "Could not save or clear the host draft. Choose Discard changes if you leave this page."
+}
