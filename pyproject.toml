@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "auto-mas-mcp"
-version = "1.0.1"
+version = "1.0.2"
 authors = [{ name = "AUTO-MAS Team" }]
 description = "Local MCP service for AUTO-MAS"
 readme = "README.md"
@@ -13,7 +13,7 @@ license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 keywords = ["auto-mas-plugin", "auto-mas-id:mcp"]
 dependencies = [
-    "auto-mas-core==5.10.0b2",
+    "auto-mas-core==5.10.0b3",
     "fastapi>=0.115,<1",
     "httpx>=0.27.1,<1",
     "mcp==1.30.0",
