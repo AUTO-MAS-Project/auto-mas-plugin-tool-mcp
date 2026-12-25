@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "auto-mas-mcp"
-version = "1.0.0"
+version = "1.0.1"
 authors = [{ name = "AUTO-MAS Team" }]
 description = "Local MCP service for AUTO-MAS"
 readme = "README.md"
