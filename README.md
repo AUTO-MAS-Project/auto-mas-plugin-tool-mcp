@@ -31,3 +31,8 @@
 ## 开发
 
 在 `frontend` 下运行 `npm ci`、`npm run typecheck`、`npm run build` 和 `npm test`。在仓库根目录运行 `uv build --wheel`。使用与项目依赖匹配的 AUTO-MAS 宿主及 SDK，在隔离环境安装 wheel 和 MCP 依赖，运行 `python -m pytest tests`。
+
+## 维护更新日志
+
+用户可见改动请新增一个 [`changelog.d/` 碎片](changelog.d/README.md)，日常 PR 不改版本号和根日志。
+发版 PR 由维护者标记 `release` 后按现有版本约定运行 `python scripts/changelog.py collect`；标签本身不发布版本。
